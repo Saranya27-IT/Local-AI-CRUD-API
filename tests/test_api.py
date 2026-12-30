@@ -130,3 +130,20 @@ def test_create_history_empty_answer(client):
     )
 
     assert response.status_code == 422
+def test_ai_ask_ollama_unavailable(client, monkeypatch):
+    from app import main
+
+    def mock_generate_answer(question):
+        raise Exception("Ollama is not running. Please start Ollama.")
+
+    monkeypatch.setattr(main, "generate_answer", mock_generate_answer)
+
+    response = client.post(
+        "/ai/ask",
+        json={"question": "What is Python?"}
+    )
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == (
+        "Ollama is not running. Please start Ollama."
+    )

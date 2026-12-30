@@ -1,4 +1,3 @@
-
 import requests
 
 OLLAMA_URL = "http://172.23.192.1:11434/api/generate"
@@ -21,9 +20,17 @@ def generate_answer(question: str):
 
         response.raise_for_status()
 
-        result = response.json()
+        try:
+            result = response.json()
+        except ValueError:
+            raise Exception("Invalid response received from Ollama.")
 
-        return result["response"]
+        answer = result.get("response")
+
+        if not isinstance(answer, str) or not answer.strip():
+            raise Exception("Ollama returned an empty or invalid answer.")
+
+        return answer.strip()
 
     except requests.exceptions.ConnectionError:
         raise Exception(
@@ -35,5 +42,7 @@ def generate_answer(question: str):
             "AI response timed out. Please try again."
         )
 
-    except requests.exceptions.RequestException as error:
-        raise Exception(f"Ollama API error: {error}")
+    except requests.exceptions.RequestException:
+        raise Exception(
+            "Unable to communicate with Ollama API. Please try again."
+        )
