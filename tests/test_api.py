@@ -108,3 +108,25 @@ def test_read_missing_record(client):
     response = client.get("/history/999")
 
     assert response.status_code == 404
+def test_create_history_empty_question(client):
+    response = client.post(
+        "/history",
+        json={
+            "question": "",
+            "answer": "Python is a programming language."
+        }
+    )
+
+    assert response.status_code == 422
+
+
+def test_create_history_empty_answer(client):
+    response = client.post(
+        "/history",
+        json={
+            "question": "What is Python?",
+            "answer": ""
+        }
+    )
+
+    assert response.status_code == 422

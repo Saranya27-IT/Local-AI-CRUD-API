@@ -1,12 +1,15 @@
+from pydantic import BaseModel, Field
 
-from pydantic import BaseModel
 
 class QAHistoryCreate(BaseModel):
-    question: str
-    answer: str
+    question: str = Field(min_length=1)
+    answer: str = Field(min_length=1)
+
 
 class QAHistoryUpdate(BaseModel):
-    question: str
-    answer: str
+    question: str = Field(min_length=1)
+    answer: str = Field(min_length=1)
+
+
 class AIAskRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=1)
