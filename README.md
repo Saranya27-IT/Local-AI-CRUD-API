@@ -272,11 +272,11 @@ python -m pytest -v
 ## Future Enhancements
 
 - Add API authentication and authorization.
-- Implement improved error handling and logging.
-- Add input validation and rate limiting.
-- Build a frontend interface.
-- Add automated unit and integration tests.
-- Support additional local AI models.
+- Implement advanced error handling and centralized logging.
+- Add rate limiting and enhanced input validation.
+- Build a user-friendly frontend interface.
+- Support additional locally hosted AI models.
+- Improve API performance and scalability.
 
 ## Learning Outcomes
 
