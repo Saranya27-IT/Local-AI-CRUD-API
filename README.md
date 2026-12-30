@@ -252,6 +252,16 @@ The following tests were successfully performed:
 - AI response storage in SQLite.
 - systemd service startup.
 - Automatic service startup after WSL shutdown and reopening.
+- Automated API testing using Pytest.
+- Input validation testing for empty questions and answers.
+- AI error-handling testing for unavailable Ollama service.
+
+### Run Automated Tests
+
+```bash
+python -m pytest -v
+```
+**Test Results:** 10 tests passed successfully.
 
 ## Future Enhancements
 
