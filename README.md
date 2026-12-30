@@ -13,7 +13,6 @@ Users can:
 - Access API endpoints through interactive Swagger documentation.
 
 ## Architecture
-
 ```text
              User / Client
                    |
@@ -36,6 +35,13 @@ Users can:
                    v
              JSON Response
 ```
+
+## API Documentation
+
+The FastAPI Swagger UI provides interactive API documentation
+for testing all available endpoints.
+
+![FastAPI Swagger UI](swagger-ui-image.png)
 
 ## Technology Stack
 
